@@ -6,34 +6,135 @@ import { createCouponSchema, updateCouponSchema, deleteCouponSchema } from "./co
 import { createCoupon, updateCoupon, deleteCoupon, allCoupons } from "./coupon.controller.js";
 
 const router = Router();
-//CRUD
-//create
+
+/**
+ * @swagger
+ * tags:
+ *   name: Coupons
+ *   description: Coupon management (CRUD)
+ */
+
+/**
+ * @swagger
+ * /coupons:
+ *   get:
+ *     summary: Get all coupons
+ *     tags: [Coupons]
+ *     responses:
+ *       200:
+ *         description: List of all coupons
+ */
+router.get("/", allCoupons);
+
+/**
+ * @swagger
+ * /coupons:
+ *   post:
+ *     summary: Create a new coupon
+ *     tags: [Coupons]
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               discount:
+ *                 type: number
+ *                 minimum: 1
+ *                 maximum: 1
+ *               expiredAt:
+ *                 type: string
+ *                 format: date-time
+ *             required:
+ *               - discount
+ *               - expiredAt
+ *     responses:
+ *       201:
+ *         description: Coupon created successfully
+ */
 router.post(
-    "/",
-    isAuthenticated,
-    isAuthorized("admin"),
-    isValid(createCouponSchema),
-    createCoupon
+  "/",
+  isAuthenticated,
+  isAuthorized("admin"),
+  isValid(createCouponSchema),
+  createCoupon
 );
-//update
+
+/**
+ * @swagger
+ * /coupons/{code}:
+ *   patch:
+ *     summary: Update a coupon
+ *     tags: [Coupons]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: code
+ *         schema:
+ *           type: string
+ *           minLength: 5
+ *           maxLength: 5
+ *         required: true
+ *         description: Coupon code
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               discount:
+ *                 type: number
+ *                 minimum: 1
+ *                 maximum: 1
+ *               expiredAt:
+ *                 type: string
+ *                 format: date-time
+ *             required:
+ *               - code
+ *     responses:
+ *       200:
+ *         description: Coupon updated successfully
+ */
 router.patch(
-    "/:code",
-    isAuthenticated,
-    isAuthorized("admin"),
-    isValid(updateCouponSchema),
-    updateCoupon
+  "/:code",
+  isAuthenticated,
+  isAuthorized("admin"),
+  isValid(updateCouponSchema),
+  updateCoupon
 );
-//delete
+
+/**
+ * @swagger
+ * /coupons/{code}:
+ *   delete:
+ *     summary: Delete a coupon
+ *     tags: [Coupons]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: code
+ *         schema:
+ *           type: string
+ *           minLength: 5
+ *           maxLength: 5
+ *         required: true
+ *         description: Coupon code
+ *     responses:
+ *       200:
+ *         description: Coupon deleted successfully
+ */
 router.delete(
-    "/:code",
-    isAuthenticated,
-    isAuthorized("admin"),
-    isValid(deleteCouponSchema),
-    deleteCoupon
-);
-router.get(
-    "/",
-    allCoupons
+  "/:code",
+  isAuthenticated,
+  isAuthorized("admin"),
+  isValid(deleteCouponSchema),
+  deleteCoupon
 );
 
 export default router;

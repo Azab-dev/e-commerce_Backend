@@ -90,7 +90,6 @@ export const register = catchError(async(req, res, next) => {
         user,
     });
 });
-
 // activatedAccount
 export const activatedAccount = catchError(async(req, res, next) => {
     //find user & delete activationCode & update is confirmed
@@ -177,7 +176,8 @@ export const login = catchError(async(req, res, next) => {
     //response
     return res.status(200).json({
         success: true,
-        message: token,
+        message:"login successfully",
+        token
     });
 });
 

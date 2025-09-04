@@ -9,7 +9,7 @@ export const createCoupon = catchError(async (req, res, next) => {
     const coupon = await Coupon.create({
         name: code[0],
         discount: req.body.discount,
-        expiredAt: new Date(req.body.expiredAt).getTime(), // 24/4/2024
+        expiredAt: new Date(req.body.expiredAt).getTime(), 
         createdBy: req.user._id
     })
     //response
@@ -18,6 +18,8 @@ export const createCoupon = catchError(async (req, res, next) => {
         message : coupon
     })
 })
+
+
 export const updateCoupon = catchError(async (req, res, next) => { 
     //check coupon 
     const coupon = await Coupon.findOne({ name: req.params.code , expiredAt: {$gt: Date.now()}});

@@ -9,8 +9,6 @@ export const categorySchema = new Schema({
     },
     createdBy: { type: Types.ObjectId, required: true, ref: "User" },
 
-
-
 },
     { timestamps: true, toJSON: { virtuals: true }, toObject: { virtuals: true } });
 categorySchema.virtual('subCategory', {

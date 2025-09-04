@@ -33,6 +33,7 @@ export const appRouter = (app, express) => {
     //     res.setHeader('Access-Control-Allow-Private-Network', true);
     //     return next();
     // })
+    
     //global Routes
     app.use((req, res, next) => { // parse data from cover to Json
         if (req.originalUrl === '/order/webhook') {
@@ -60,7 +61,7 @@ export const appRouter = (app, express) => {
 
     // Not Found Page 
     app.use('/*', (req, res, next) => {
-        return next(new Error('Not Found', { cause: 404 }));
+        return next(new Error('Not Found Page', { cause: 404 }));
     })
 
     //error handler
